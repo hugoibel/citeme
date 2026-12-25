@@ -136,6 +136,14 @@ ol.plan span{color:var(--ink-soft);font-size:14.5px}
   display:grid;place-items:center;font-weight:800;font-size:16px}
 .garantia b{display:block;font-size:15px;letter-spacing:-.01em}
 .garantia i{display:block;font-style:normal;font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+/* Aviso de las llamadas de la IA (calls.html) */
+.llamadas{display:flex;align-items:center;gap:14px;margin:0 0 40px;padding:16px 18px;text-decoration:none;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink)}
+.llamadas:hover{border-color:var(--brand)}
+.llamadas svg{flex:0 0 auto;color:var(--brand)}
+.llamadas b{display:block;letter-spacing:-.01em}
+.llamadas i{display:block;font-style:normal;font-size:14px;color:var(--ink-soft);margin-top:1px}
+#result .llamadas{margin:26px 0 0}
 footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink-soft);font-size:13.5px}
 footer a{color:var(--ink-soft)}
 footer a:hover{color:var(--brand)}
@@ -160,7 +168,7 @@ dialog p{margin:0 0 16px;color:var(--ink-soft);font-size:14px}
     --shadow:none;
   }
   body{background:#fff;color:var(--ink)}
-  header.top,.hero,.form,#progress,.cta,.planes,footer,.noprint{display:none!important}
+  header.top,.hero,.form,#progress,.cta,.planes,footer,.llamadas,.noprint{display:none!important}
   #result{display:block!important;margin:0}
   .card{box-shadow:none;border:1px solid var(--line);background:#fff;padding:0}
   section.block{break-inside:avoid}
@@ -222,6 +230,9 @@ dialog p{margin:0 0 16px;color:var(--ink-soft);font-size:14px}
     <div class="bar"><i id="pBar"></i></div>
     <div class="log" id="pLog"></div>
   </div>
+
+  <a class="llamadas" id="avisoLl" href="calls.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a1.5 1.5 0 0 1-1.5 1.5A15 15 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg>
+    <span><b data-t="llT"></b><i data-t="llP"></i></span></a>
 
   <div id="result"></div>
 
@@ -319,6 +330,7 @@ en:{
   pl1:"Full report", pl1s:"one-time", pl1i:["15 real customer questions","Head-to-head with your competitors","The sources AI reads in your industry","Written action plan"], pl1b:"I want it",
   gar:"30-day money-back guarantee", garSub:"If it is not useful, email me and I refund it. No questions.",
   legal:"Terms, privacy and refunds",
+  llT:"AI now phones businesses. Is yours ready?", llP:"Free 1-minute check and a printable card for your front desk.",
   pl2:"Monthly tracking", pl2s:"/month", pl2i:["Everything in the report, every month","Alert when you appear or vanish","Alert when a competitor passes you","No contract"], pl2b:"Start", pl2e:"Most popular",
   msg:(n,c,p)=>`Hi, I ran the AI check for "${n}" (${c}) and I'd like: ${p}.`,
   footer:"AI visibility for local businesses. Everything is checked live; nothing is stored on a server.",
@@ -375,6 +387,7 @@ es:{
   pl1:"Informe completo", pl1s:"pago único", pl1i:["15 preguntas reales de cliente","Comparativa con tus competidores","Las fuentes que lee la IA en tu sector","Plan de acción por escrito"], pl1b:"Lo quiero",
   gar:"Garantía de devolución de 30 días", garSub:"Si no te sirve, me escribes y te lo devuelvo. Sin preguntas.",
   legal:"Términos, privacidad y devoluciones",
+  llT:"La IA ya llama a los negocios. ¿Está listo el tuyo?", llP:"Prueba gratis de 1 minuto y una ficha para imprimir y dejar en recepción.",
   pl2:"Vigilancia mensual", pl2s:"/mes", pl2i:["Todo lo del informe, cada mes","Aviso cuando entras o desapareces","Aviso si un competidor te adelanta","Sin permanencia"], pl2b:"Empezar", pl2e:"Recomendado",
   msg:(n,c,p)=>`Hola, he hecho el análisis de "${n}" (${c}) y quiero contratar: ${p}.`,
   footer:"visibilidad de negocios locales en la IA. Todo se consulta en vivo y no se guarda en ningún servidor.",
@@ -577,6 +590,9 @@ function pintar(d){
 
   <div class="solopdf ppie">${t('pPie')} &middot; hugoibel.github.io/citeme &middot; ${CONTACTO.email}</div>
 
+  <a class="llamadas noprint" href="calls.html#n=${encodeURIComponent(neg.nombre)}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a1.5 1.5 0 0 1-1.5 1.5A15 15 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg>
+    <span><b>${t('llT')}</b><i>${t('llP')}</i></span></a>
+
   <div class="cta noprint">
     <h3>${t('ctaT')}</h3><p>${t('ctaP')}</p>
     <button class="btn" onclick="window.print()">${t('bPdf')}</button>
@@ -603,6 +619,7 @@ function pintar(d){
   </a>`;
   $('#result').querySelectorAll('[data-plan]').forEach(b =>
     b.onclick = () => contratar(b.dataset.plan, neg, b.dataset.cual));
+  $('#avisoLl').style.display='none';     // ya va dentro del informe
   $('#result').style.display='block';
   $('#result').scrollIntoView({behavior:'smooth', block:'start'});
 }

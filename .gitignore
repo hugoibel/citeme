@@ -4,3 +4,6 @@
 *.log
 
 worker/prueba_e2e/informes/.perfil*
+
+# Textos de venta: no van a la web publica
+privado/

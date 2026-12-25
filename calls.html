@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CiteMe · AI is calling businesses. Is yours ready?</title>
+<meta name="description" content="AI assistants like Meta's Muse now phone U.S. businesses to book, ask prices and check hours for their users. Check in 1 minute whether your business is ready, and print a free phone card for your staff.">
+<meta property="og:title" content="AI is calling businesses. Is yours ready?">
+<meta property="og:description" content="Free 1-minute check and a printable phone card for your staff. English and Spanish.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b5cff' stroke-width='2.4' stroke-linecap='round'><path d='M12 20v-7'/><path d='M8.5 9.5a5 5 0 0 1 7 0'/><path d='M5.5 6.2a9.5 9.5 0 0 1 13 0'/><circle cx='12' cy='12.5' r='1.4' fill='%231b5cff' stroke='none'/></svg>">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#0f1729; --ink-soft:#5a6478; --line:#e4e7ee;
+  --brand:#1b5cff; --brand-soft:#eaf0ff; --ok:#0a9d63; --ok-soft:#e6f6ef;
+  --warn:#c98200; --warn-soft:#fdf3e0; --bad:#d5304a; --bad-soft:#fdecef;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -12px rgba(16,24,40,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0f17;--panel:#131a26;--ink:#eef2f8;--ink-soft:#99a4b8;--line:#243044;
+  --brand:#5b8cff;--brand-soft:#16233f;--ok:#3ad294;--ok-soft:#0f2a20;--warn:#f0b445;--warn-soft:#2b2213;
+  --bad:#ff6b83;--bad-soft:#2d1620;--shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--brand)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header.top{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:19px;color:var(--ink);text-decoration:none}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--brand),#8a5bff);display:grid;place-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:650;padding:8px 11px;cursor:pointer}
+.lang button.on{background:var(--brand);color:#fff}
+.hero{padding:30px 0 6px}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.14;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--brand)}
+.sub{font-size:clamp(16px,2.2vw,18.5px);color:var(--ink-soft);margin:0;max-width:62ch}
+h2{font-size:22px;letter-spacing:-.025em;margin:0 0 4px}
+.intro{color:var(--ink-soft);margin:0 0 16px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:24px 0}
+.btn{border:1px solid transparent;border-radius:12px;padding:12px 18px;font-weight:650;font-size:15px;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:var(--ink-soft);border-color:var(--line)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--ink-soft)}
+:is(button,input,a):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+fieldset{border:0;margin:0;padding:14px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;min-width:0}
+fieldset legend{float:left;flex:1;padding:0;font-weight:600;width:auto}
+.sn{display:flex;gap:8px;flex:0 0 auto}
+.sn label{margin:0;cursor:pointer}
+.sn input{position:absolute;opacity:0;width:1px;height:1px}
+.sn span{display:block;min-width:58px;text-align:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-weight:650;font-size:14.5px;color:var(--ink-soft)}
+.sn input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.sn .si:checked+span{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.sn .no:checked+span{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+@media(max-width:560px){fieldset{flex-wrap:wrap;gap:10px}fieldset legend{flex:1 1 100%}.sn{width:100%}.sn label{flex:1}}
+
+#res{border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.marca{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+#res p{margin:4px 0 0;color:var(--ink-soft)}
+#res ul{margin:18px 0 0;padding:0;list-style:none}
+#res li{padding:12px 0;border-top:1px solid var(--line)}
+#res li b{display:block}
+#res li span{color:var(--ink-soft);font-size:14.5px}
+
+label.campo{display:block;font-size:13px;font-weight:650;color:var(--ink-soft)}
+label.campo input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* La ficha es papel: siempre clara, en pantalla y al imprimir. */
+#ficha{background:#fff;color:#0f1729;border:2px solid #0f1729;border-radius:12px;padding:22px}
+#ficha .cab{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid #0f1729;padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+#ficha h3{margin:0;font-size:20px;letter-spacing:-.02em}
+#ficha .neg{font-weight:700}
+#ficha ol{margin:0;padding-left:22px}
+#ficha li{padding:5px 0}
+#ficha q{font-weight:650;quotes:"\201C" "\201D"}
+#ficha .datos{margin:14px 0;padding:12px 14px;background:#eef2fb;border-radius:9px;font-size:15px}
+#ficha .datos div{padding:2px 0}
+#ficha .ojo{border:2px solid #a81b32;color:#7d1022;border-radius:9px;padding:11px 14px;font-weight:600;font-size:15px}
+#ficha .pie{margin:12px 0 0;font-size:12px;color:#44506a}
+
+.faq h3{font-size:16.5px;margin:18px 0 3px}
+.faq p{margin:0;color:var(--ink-soft);font-size:15px}
+.cta{background:linear-gradient(140deg,#1b5cff,#7a4bf0);color:#fff;border-radius:var(--radius);padding:26px;margin:24px 0}
+.cta h2{margin-bottom:6px}
+.cta p{margin:0 0 16px;opacity:.94;max-width:58ch}
+.cta .btn{background:#fff;color:#1b2a4a;margin-right:6px;margin-bottom:8px}
+.cta a.btn{display:inline-block;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink-soft);font-size:13.5px}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  .wrap>*:not(#bloqueFicha),#bloqueFicha>*:not(#ficha){display:none!important}
+  #bloqueFicha{border:0;box-shadow:none;padding:0;margin:0;background:#fff}
+  #ficha{font-size:17px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./">
+      <span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 20v-7"/><path d="M8.5 9.5a5 5 0 0 1 7 0"/><path d="M5.5 6.2a9.5 9.5 0 0 1 13 0"/><circle cx="12" cy="12.5" r="1.4" fill="#fff" stroke="none"/></svg></span>
+      CiteMe
+    </a>
+    <div class="lang"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+  </header>
+
+  <div class="hero"><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p></div>
+
+  <div class="card">
+    <h2 data-t="testT"></h2><p class="intro" data-t="testP"></p>
+    <div id="preguntas"></div>
+    <div id="res" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="bloqueFicha">
+    <h2 data-t="fichaT"></h2><p class="intro" data-t="fichaP"></p>
+    <div class="grid2">
+      <label class="campo"><span data-t="cNeg"></span><input id="fNeg" autocomplete="off" maxlength="60"></label>
+      <label class="campo"><span data-t="cHor"></span><input id="fHor" autocomplete="off" maxlength="90"></label>
+      <label class="campo"><span data-t="cPre"></span><input id="fPre" autocomplete="off" maxlength="110"></label>
+      <label class="campo"><span data-t="cPago"></span><input id="fPago" autocomplete="off" maxlength="90"></label>
+    </div>
+    <div id="ficha"></div>
+    <div class="acc"><button class="btn btn-primary" id="bImp" data-t="bImp"></button></div>
+  </div>
+
+  <div class="card faq" id="faq"></div>
+
+  <div class="cta">
+    <h2 data-t="ctaT"></h2><p data-t="ctaP"></p>
+    <a class="btn" href="./" data-t="ctaB1"></a><button class="btn" id="bWa" data-t="ctaB2"></button>
+  </div>
+
+  <footer><span data-t="pie"></span> <a href="legal.html" data-t="legal"></a></footer>
+</div>
+
+<script>
+"use strict";
+/* Troceado a propósito, igual que en index.html: los rastreadores no lo leen. */
+const WA_PARTES = ["1", "352", "549", "0054"];
+const BAJA = "https://help.meta.com/requests/1088631730352171/";
+const TC   = "https://techcrunch.com/2026/11/12/muse-can-now-place-calls-to-u-s-businesses-if-you-pay/";
+const MR   = "https://madrobot.blog/2026/12/24/ai-that-makes-phone-calls-for-you/";
+
+const T = {
+en:{
+  h1:"AI is now calling businesses. <em>Will yours pick up?</em>",
+  sub:"Since November, paying users of Meta's Muse can have it phone U.S. businesses to book, ask or check something for them. Behind that call there is a real customer. If your staff hangs up, that customer may go somewhere else.",
+  testT:"Is your business ready?", testP:"Eight questions. Nothing you answer leaves this page.",
+  si:"Yes", no:"No",
+  P:[
+    ["Does a person answer your phone during business hours?","Someone has to pick up","An assistant can wait on hold, but it can't book with a voicemail box. Decide who answers at your busiest hours."],
+    ["Is your phone number the same on Google, your website and the directories?","Use one number everywhere","If an old number is still out there, the call may go to it. Fix Google first, then your website, then the directories."],
+    ["Are your hours up to date, holidays included?","Update your hours today","Set your holiday hours too. A call while you're closed is a lost booking."],
+    ["If you have a phone menu, can a caller reach a person in two steps or fewer?","Shorten the phone menu","Offer \u201Cbookings and prices\u201D as the first option. It helps human callers just as much. No menu? Answer yes."],
+    ["Can your staff give a price, or at least a range, over the phone?","Write down your starting prices","Keep a \u201Cfrom $__\u201D for your five most requested services next to the phone. Someone comparing three businesses needs a number."],
+    ["Can someone book in that same call, without waiting for you to call back?","Take the booking in the first call","You may not be able to call the assistant back, so confirm the day and time before hanging up."],
+    ["Does your staff know not to hang up when the caller is an AI?","Tell your team this week","It sounds like a robocall, but it can be a customer's request. The card below tells them what to do."],
+    ["Do you always write down the customer's own name and phone number?","Ask for the customer's number","The number on your screen may belong to the AI company, not the customer. Without theirs you can't confirm or remind."]
+  ],
+  falta:n=>`${n} ${n===1?"question":"questions"} to go`,
+  r3:"You're ready", r2:"Almost there", r1:"You could be losing these calls",
+  rp:n=>`${n} of 8 covered.`, rFix:"Start with this:", rOk:"Print the card below so the whole team does the same.",
+  rNota:"This is CiteMe's own checklist, not a Meta score.",
+  fichaT:"Free card for your front desk", fichaP:"Fill in what you want and print it. It goes next to the phone.",
+  cNeg:"Business name", cHor:"Hours", cPre:"Starting prices", cPago:"How customers pay a deposit",
+  phNeg:"Sunrise Dental Care", phHor:"Mon–Fri 8–5, Sat 9–1", phPre:"Cleaning from $__, exam from $__", phPago:"Secure link by text message",
+  fT:"When an AI assistant calls",
+  fL:["Don't hang up. Ask: <q>Who are you calling for, and what do they need?</q>",
+      "Answer in short, exact sentences: day, time, price.",
+      "Offer two options: <q>Tuesday at 10 or Thursday at 3?</q>",
+      "Ask for the <b>customer's</b> name and phone number, and write them down.",
+      "Repeat it all: name, service, day, time, price. Wait for a clear yes.",
+      "Text the customer to confirm."],
+  fH:"Hours", fP:"Prices", fD:"Deposits",
+  fOjo:"Never take or give card numbers, passwords or codes on these calls. Never share information about another customer. If it won't say who it's calling for, or it tries to sell you something, end the call.",
+  fPie:"Free card by CiteMe · hugoibel.github.io/citeme",
+  bImp:"Print the card",
+  faqT:"Common questions",
+  F:[["How do I know it's not a scam?",`You can't be sure from the voice alone, so follow the card: ask who it's calling for, and never give out payment details or codes. A real booking doesn't need them.`],
+     ["How often will this happen?",`Nobody has published how many of these calls are made. The feature is new and only for paying users in the U.S., so today it's probably few. <a href="${TC}" target="_blank" rel="noopener">TechCrunch</a> reports that many businesses hang up on them, which is why being ready can set you apart.`],
+     ["Is it only Muse?",`No. Google's Gemini and others can place calls too, according to <a href="${MR}" target="_blank" rel="noopener">this comparison</a>. The card works for all of them.`],
+     ["What if I don't want these calls?",`Meta has a <a href="${BAJA}" target="_blank" rel="noopener">form to opt out of its AI calls</a>. Think twice: you'd also be turning away customers.`]],
+  ctaT:"Being called starts with being recommended", ctaP:"Before an assistant can call you, it has to find you. Check for free whether AI recommends your business, or message me and I'll help you get your phone and listings ready.",
+  ctaB1:"Check if AI recommends me", ctaB2:"Message me",
+  msg:n=>`Hi, I'd like help getting ${n?`"${n}"`:"my business"} ready for AI phone calls.`,
+  pie:"CiteMe is independent and not affiliated with Meta or Google.", legal:"Terms and privacy"
+},
+es:{
+  h1:"La IA ya llama a los negocios. <em>¿El tuyo contesta?</em>",
+  sub:"Desde noviembre, los usuarios de pago de Muse, la IA de Meta, pueden pedirle que llame a negocios de EE. UU. para reservar, preguntar o consultar algo por ellos. Detrás de esa llamada hay un cliente de verdad. Si tu equipo cuelga, ese cliente puede irse a otro sitio.",
+  testT:"¿Está listo tu negocio?", testP:"Ocho preguntas. Nada de lo que contestes sale de esta página.",
+  si:"Sí", no:"No",
+  P:[
+    ["¿Contesta una persona al teléfono en tu horario?","Alguien tiene que descolgar","Una IA puede quedarse en espera, pero no puede reservar con un buzón de voz. Decide quién contesta en las horas de más trabajo."],
+    ["¿Tu teléfono es el mismo en Google, en tu web y en los directorios?","Usa un solo número en todas partes","Si queda un número viejo por ahí, la llamada puede ir a ese. Corrige primero Google, luego tu web y después los directorios."],
+    ["¿Tu horario está al día, festivos incluidos?","Actualiza hoy tu horario","Pon también los festivos. Una llamada cuando estás cerrado es una reserva perdida."],
+    ["Si tienes menú telefónico, ¿se llega a una persona en dos pasos o menos?","Acorta el menú telefónico","Pon «reservas y precios» como primera opción. También lo agradecen las personas. ¿No tienes menú? Contesta que sí."],
+    ["¿Tu equipo puede dar un precio por teléfono, o al menos un rango?","Escribe tus precios «desde»","Ten junto al teléfono un «desde $__» de tus cinco servicios más pedidos. Quien compara tres negocios necesita una cifra."],
+    ["¿Se puede reservar en esa misma llamada, sin esperar a que devuelvas la llamada?","Cierra la reserva en la primera llamada","Quizá no puedas devolverle la llamada a la IA, así que confirma día y hora antes de colgar."],
+    ["¿Sabe tu equipo que no debe colgar si quien llama es una IA?","Avisa a tu equipo esta semana","Suena a llamada automática, pero puede ser el encargo de un cliente. La ficha de abajo les dice qué hacer."],
+    ["¿Apuntas siempre el nombre y el teléfono del propio cliente?","Pide el teléfono del cliente","El número que ves en pantalla puede ser de la empresa de la IA, no del cliente. Sin el suyo no puedes confirmar ni recordar la cita."]
+  ],
+  falta:n=>`${n===1?"Falta":"Faltan"} ${n} ${n===1?"pregunta":"preguntas"}`,
+  r3:"Estás listo", r2:"Te falta poco", r1:"Puedes estar perdiendo estas llamadas",
+  rp:n=>`Cumples ${n} de 8.`, rFix:"Empieza por esto:", rOk:"Imprime la ficha de abajo para que todo el equipo haga lo mismo.",
+  rNota:"Es una lista propia de CiteMe, no una nota de Meta.",
+  fichaT:"Ficha gratis para tu recepción", fichaP:"Rellena lo que quieras e imprímela. Va junto al teléfono.",
+  cNeg:"Nombre del negocio", cHor:"Horario", cPre:"Precios desde", cPago:"Cómo se paga un depósito",
+  phNeg:"Clínica Dental Sonrisa", phHor:"Lun–vie 8–5, sáb 9–1", phPre:"Limpieza desde $__, revisión desde $__", phPago:"Enlace seguro por mensaje de texto",
+  fT:"Cuando llama una IA",
+  fL:["No cuelgues. Pregunta: <q>¿Para quién llamas y qué necesita?</q>",
+      "Contesta con frases cortas y exactas: día, hora, precio.",
+      "Ofrece dos opciones: <q>¿Martes a las 10 o jueves a las 3?</q>",
+      "Pide el nombre y el teléfono <b>del cliente</b> y apúntalos.",
+      "Repítelo todo: nombre, servicio, día, hora y precio. Espera un sí claro.",
+      "Mándale un mensaje al cliente para confirmar."],
+  fH:"Horario", fP:"Precios", fD:"Depósitos",
+  fOjo:"Nunca pidas ni des números de tarjeta, contraseñas o códigos en estas llamadas. Nunca des datos de otro cliente. Si no dice para quién llama, o intenta venderte algo, termina la llamada.",
+  fPie:"Ficha gratis de CiteMe · hugoibel.github.io/citeme",
+  bImp:"Imprimir la ficha",
+  faqT:"Preguntas frecuentes",
+  F:[["¿Cómo sé que no es una estafa?",`Solo por la voz no puedes estar seguro, así que sigue la ficha: pregunta para quién llama y no des nunca datos de pago ni códigos. Una reserva de verdad no los necesita.`],
+     ["¿Va a pasar a menudo?",`Nadie ha publicado cuántas llamadas se hacen. La función es nueva y solo para usuarios de pago en EE. UU., así que hoy probablemente sean pocas. <a href="${TC}" target="_blank" rel="noopener">TechCrunch</a> cuenta que muchos negocios les cuelgan; por eso estar listo te puede diferenciar.`],
+     ["¿Es solo Muse?",`No. Gemini, de Google, y otras también pueden llamar, según <a href="${MR}" target="_blank" rel="noopener">esta comparativa</a>. La ficha sirve para todas.`],
+     ["¿Y si no quiero estas llamadas?",`Meta tiene un <a href="${BAJA}" target="_blank" rel="noopener">formulario para no recibir llamadas de su IA</a>. Piénsalo bien: también estarías rechazando clientes.`]],
+  ctaT:"Para que te llame, primero tiene que recomendarte", ctaP:"Antes de llamarte, la IA tiene que encontrarte. Comprueba gratis si recomienda tu negocio, o escríbeme y te ayudo a dejar listos tu teléfono y tus fichas.",
+  ctaB1:"Ver si la IA me recomienda", ctaB2:"Escríbeme",
+  msg:n=>`Hola, quiero preparar ${n?`"${n}"`:"mi negocio"} para las llamadas de la IA.`,
+  pie:"CiteMe es independiente y no tiene relación con Meta ni con Google.", legal:"Términos y privacidad"
+}};
+
+const $ = s => document.querySelector(s);
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lang = 'en';
+try{ lang = localStorage.getItem('citeme_lang') || ''; }catch(_){}
+if(!T[lang]) lang = (navigator.language||'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+const R = Array(8).fill(null);          // respuestas: true / false / null
+
+function pintar(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.innerHTML = t[e.dataset.t]);
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang===lang));
+  $('#preguntas').innerHTML = t.P.map((p,i)=>`<fieldset><legend>${p[0]}</legend><div class="sn">
+    <label><input class="si" type="radio" name="p${i}" value="1" ${R[i]===true?'checked':''}><span>${t.si}</span></label>
+    <label><input class="no" type="radio" name="p${i}" value="0" ${R[i]===false?'checked':''}><span>${t.no}</span></label></div></fieldset>`).join('');
+  document.querySelectorAll('#preguntas input').forEach(x => x.onchange = () => { R[+x.name.slice(1)] = x.value==='1'; resultado(); });
+  [['#fNeg','phNeg'],['#fHor','phHor'],['#fPre','phPre'],['#fPago','phPago']].forEach(([s,k]) => $(s).placeholder = t[k]);
+  $('#faq').innerHTML = `<h2>${t.faqT}</h2>` + t.F.map(f=>`<h3>${f[0]}</h3><p>${f[1]}</p>`).join('');
+  resultado(); ficha();
+}
+function resultado(){
+  const t = T[lang], faltan = R.filter(x=>x===null).length;
+  if(faltan){ $('#res').innerHTML = `<p>${t.falta(faltan)}</p>`; return; }
+  const n = R.filter(Boolean).length, mal = t.P.filter((_,i)=>!R[i]);
+  const [tit,col] = n>=7 ? [t.r3,'--ok'] : n>=5 ? [t.r2,'--warn'] : [t.r1,'--bad'];
+  $('#res').innerHTML = `<div class="marca" style="color:var(${col})">${tit}</div>
+    <p>${t.rp(n)} ${mal.length ? t.rFix : t.rOk}</p>
+    ${mal.length ? `<ul>${mal.map(p=>`<li><b>${p[1]}</b><span>${p[2]}</span></li>`).join('')}</ul>` : ''}
+    <p style="font-size:13px;margin-top:14px">${t.rNota}</p>`;
+}
+function ficha(){
+  const t = T[lang], v = s => esc($(s).value.trim());
+  const datos = [[t.fH,v('#fHor')],[t.fP,v('#fPre')],[t.fD,v('#fPago')]];
+  $('#ficha').innerHTML = `<div class="cab"><h3>${t.fT}</h3><span class="neg">${v('#fNeg')}</span></div>
+    <ol>${t.fL.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <div class="datos">${datos.map(([k,x])=>`<div><b>${k}:</b> ${x||'______________________________'}</div>`).join('')}</div>
+    <div class="ojo">${t.fOjo}</div><p class="pie">${t.fPie}</p>`;
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; try{ localStorage.setItem('citeme_lang', lang); }catch(_){} pintar(); });
+document.querySelectorAll('.campo input').forEach(x => x.oninput = ficha);
+$('#bImp').onclick = () => window.print();
+$('#bWa').onclick = () => window.open(`https://wa.me/${WA_PARTES.join('')}?text=${encodeURIComponent(T[lang].msg($('#fNeg').value.trim()))}`, '_blank', 'noopener');
+/* El informe de index.html enlaza aquí con el nombre en el #, que no viaja al servidor. */
+try{ const n = new URLSearchParams(location.hash.slice(1)).get('n'); if(n) $('#fNeg').value = n.slice(0,60); }catch(_){}
+pintar();
+</script>
+</body>
+</html>
