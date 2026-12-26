@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CiteMe · Does AI recommend your business?</title>
-<meta name="description" content="Find out for free whether ChatGPT, Gemini and Perplexity recommend your business when a customer asks for your service in your city. See who they recommend instead — and the exact sources AI reads to decide.">
+<meta name="description" content="Find out for free whether Google Gemini recommends your business when a customer asks for your service in your city. See who they recommend instead — and the exact sources AI reads to decide.">
 <meta property="og:title" content="CiteMe · Does AI recommend your business?">
-<meta property="og:description" content="98.8% of local businesses are invisible to AI. Check yours in 60 seconds.">
+<meta property="og:description" content="Customers now ask AI who to call. See whether Google Gemini recommends your business in 60 seconds.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b5cff' stroke-width='2.4' stroke-linecap='round'><path d='M12 20v-7'/><path d='M8.5 9.5a5 5 0 0 1 7 0'/><path d='M5.5 6.2a9.5 9.5 0 0 1 13 0'/><circle cx='12' cy='12.5' r='1.4' fill='%231b5cff' stroke='none'/></svg>">
 <style>
@@ -285,9 +285,9 @@ let CFG = { key:localStorage.getItem(LS.key)||'', model:localStorage.getItem(LS.
 /* ─────────── textos ─────────── */
 const T = {
 en:{
-  ajustes:"Settings", kicker:"● Live check · ChatGPT · Gemini · Perplexity",
+  ajustes:"Settings", kicker:"● Live check with Google Gemini",
   h1:'Your customers stopped googling.<br>They ask AI now. <em>Does it recommend you?</em>',
-  sub:"We ask AI in real time what it answers when someone looks for what you sell, in your city — and show you exactly why it recommends others instead of you.",
+  sub:"We ask Google Gemini in real time what it answers when someone looks for what you sell, in your city — and show you exactly why it recommends others instead of you.",
   stat1:"of local businesses are recommended by ChatGPT",
   stat2:"of people now use AI to find local businesses",
   stat3:"higher conversion than Google traffic",
@@ -326,14 +326,14 @@ en:{
   ctaT:"This changes every month",
   ctaP:"AI answers get rewritten constantly: today you're out, tomorrow you could be first — or the other way around. Monthly tracking tells you when you enter, when you drop and which competitor passed you.",
   bPdf:"Download this report as PDF", bOtro:"Check another business",
-  pCab:"AI visibility report", pPie:"Report by CiteMe · live AI visibility check for local businesses",
-  pl1:"Full report", pl1s:"one-time", pl1i:["15 real customer questions","Head-to-head with your competitors","The sources AI reads in your industry","Written action plan"], pl1b:"I want it",
+  pCab:"AI visibility report", pPie:"Report by CiteMe · live check with Google Gemini, other AI assistants may answer differently",
+  pl1:"Full report", pl1s:"one-time", pl1i:["15 real customer questions, asked to Google Gemini","Head-to-head with your competitors","The sources AI reads in your industry","Written action plan"], pl1b:"I want it",
   gar:"30-day money-back guarantee", garSub:"If it is not useful, email me and I refund it. No questions.",
   legal:"Terms, privacy and refunds",
   llT:"AI now phones businesses. Is yours ready?", llP:"Free 1-minute check and a printable card for your front desk.",
   pl2:"Monthly tracking", pl2s:"/month", pl2i:["Everything in the report, every month","Alert when you appear or vanish","Alert when a competitor passes you","No contract"], pl2b:"Start", pl2e:"Most popular",
   msg:(n,c,p)=>`Hi, I ran the AI check for "${n}" (${c}) and I'd like: ${p}.`,
-  footer:"AI visibility for local businesses. Everything is checked live; nothing is stored on a server.",
+  footer:"AI visibility for local businesses. Checked live with Google Gemini; other AI assistants may answer differently. Nothing is stored on a server.",
   dlgT:"Settings", dlgP:"You need a Google AI Studio key (free, 5,000 checks a month). It's stored only in this browser.",
   dlgKey:"Google Gemini API key", dlgGet:"Get one at", dlgModel:"Model", dlgAuto:"(auto-detect)",
   dlgSave:"Save", dlgClose:"Close", dlgDetect:"Detect models",
@@ -342,9 +342,9 @@ en:{
   lang:"English", pago:"paid plan"
 },
 es:{
-  ajustes:"Ajustes", kicker:"● Análisis en vivo · ChatGPT · Gemini · Perplexity",
+  ajustes:"Ajustes", kicker:"● Análisis en vivo con Google Gemini",
   h1:'Tus clientes ya no buscan en Google.<br>Le preguntan a la IA. <em>¿Te recomienda?</em>',
-  sub:"Comprobamos en vivo qué contesta la inteligencia artificial cuando alguien busca lo que tú vendes, en tu ciudad. Y te decimos exactamente por qué recomienda a otros y no a ti.",
+  sub:"Comprobamos en vivo qué contesta Gemini, la inteligencia artificial de Google, cuando alguien busca lo que tú vendes, en tu ciudad. Y te decimos exactamente por qué recomienda a otros y no a ti.",
   stat1:"de los negocios locales son recomendados por ChatGPT",
   stat2:"ya usa la IA para buscar negocios locales",
   stat3:"más conversión que el tráfico de Google",
@@ -383,14 +383,14 @@ es:{
   ctaT:"Esto cambia cada mes",
   ctaP:"Las respuestas de la IA se reescriben constantemente: hoy no sales, mañana puedes salir el primero — o al revés. La vigilancia mensual te avisa cuando entras, cuando caes y qué competidor te ha adelantado.",
   bPdf:"Descargar este informe en PDF", bOtro:"Analizar otro negocio",
-  pCab:"Informe de visibilidad en IA", pPie:"Informe de CiteMe · visibilidad de negocios locales en la IA, medida en vivo",
-  pl1:"Informe completo", pl1s:"pago único", pl1i:["15 preguntas reales de cliente","Comparativa con tus competidores","Las fuentes que lee la IA en tu sector","Plan de acción por escrito"], pl1b:"Lo quiero",
+  pCab:"Informe de visibilidad en IA", pPie:"Informe de CiteMe · medido en vivo con Google Gemini; otras IA pueden contestar distinto",
+  pl1:"Informe completo", pl1s:"pago único", pl1i:["15 preguntas reales de cliente, hechas a Google Gemini","Comparativa con tus competidores","Las fuentes que lee la IA en tu sector","Plan de acción por escrito"], pl1b:"Lo quiero",
   gar:"Garantía de devolución de 30 días", garSub:"Si no te sirve, me escribes y te lo devuelvo. Sin preguntas.",
   legal:"Términos, privacidad y devoluciones",
   llT:"La IA ya llama a los negocios. ¿Está listo el tuyo?", llP:"Prueba gratis de 1 minuto y una ficha para imprimir y dejar en recepción.",
   pl2:"Vigilancia mensual", pl2s:"/mes", pl2i:["Todo lo del informe, cada mes","Aviso cuando entras o desapareces","Aviso si un competidor te adelanta","Sin permanencia"], pl2b:"Empezar", pl2e:"Recomendado",
   msg:(n,c,p)=>`Hola, he hecho el análisis de "${n}" (${c}) y quiero contratar: ${p}.`,
-  footer:"visibilidad de negocios locales en la IA. Todo se consulta en vivo y no se guarda en ningún servidor.",
+  footer:"visibilidad de negocios locales en la IA. Se consulta en vivo con Google Gemini; otras IA pueden contestar distinto. No se guarda en ningún servidor.",
   dlgT:"Ajustes", dlgP:"Necesitas una clave de Google AI Studio (gratis, 5.000 consultas al mes). Se guarda solo en este navegador.",
   dlgKey:"Clave de API de Google Gemini", dlgGet:"Consíguela en", dlgModel:"Modelo", dlgAuto:"(detectar automáticamente)",
   dlgSave:"Guardar", dlgClose:"Cerrar", dlgDetect:"Detectar modelos",

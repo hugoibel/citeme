@@ -7,3 +7,8 @@ worker/prueba_e2e/informes/.perfil*
 
 # Textos de venta: no van a la web publica
 privado/
+
+# Plan de negocio e informes con nombres de negocios: solo en el PC
+NEGOCIO.md
+worker/prueba_e2e/informes/
+worker/prueba_e2e/negocios.json

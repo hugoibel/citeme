@@ -1,13 +1,12 @@
 ﻿# CiteMe
 
-Comprueba si la IA (ChatGPT, Gemini, Perplexity) recomienda un negocio local cuando un cliente
+Comprueba si Google Gemini recomienda un negocio local cuando un cliente
 busca ese servicio en su ciudad — y enseña **por qué recomienda a otros**.
 
 🔗 **https://hugoibel.github.io/citeme/** · informe de ejemplo: [`#sample`](https://hugoibel.github.io/citeme/#sample)
 
 - `index.html` — la app entera (bilingüe EN/ES, sin dependencias, sin build).
 - `worker/` — el backend de Cloudflare que esconde la clave de la API.
-- `NEGOCIO.md` — el plan de negocio y los números.
 
 ---
 
